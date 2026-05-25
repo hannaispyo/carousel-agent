@@ -1,5 +1,8 @@
 """System prompt builder for Hermes carousel agent."""
 
+from .template_manager import CAROUSEL_TEMPLATES
+
+
 def build_carousel_system_prompt(brand_config: dict, carousel: dict = None) -> str:
     """Build system prompt for carousel agent."""
 
@@ -68,3 +71,49 @@ Your mission: Create stunning, on-brand carousels from user prompts.
 - BRAND CONSISTENCY: Every slide uses brand colors, fonts, style
 - ALWAYS END WITH CTA: Last slide must have call-to-action
 - ITERATE: After user feedback ("Make slide 3 darker"), quickly update that slide"""
+
+
+def build_carousel_system_prompt_with_templates(
+    brand_config: dict,
+    carousel: dict = None
+) -> str:
+    """
+    Build system prompt with available templates
+
+    This allows AI to choose from pre-designed templates instead of generating HTML from scratch.
+    """
+    base_prompt = build_carousel_system_prompt(brand_config, carousel)
+
+    # Build template list
+    templates_list = "\n".join([
+        f"- **{t['name']}** (`{t['id']}`): {t['description']}\n  Best for: {', '.join(t['bestFor'])}"
+        for t in CAROUSEL_TEMPLATES.values()
+    ])
+
+    templates_section = f"""
+
+## Available Design Templates
+
+Instead of creating HTML from scratch, you can use pre-designed templates as your base:
+
+{templates_list}
+
+## How to Use Templates
+
+1. When user requests a carousel, choose the most appropriate template
+2. Tell the user which template you're using
+3. Use the template content as your design foundation
+4. Customize colors/fonts to match brand
+5. Add content specific to the topic
+
+Example: "I'll use the 'Dark Neon' template for this tech startup carousel..."
+
+## Template Selection Guide
+
+- **Professional/Editorial**: elegant, editorial, typography_real
+- **Modern/Startup**: dark, dynamic, minimal
+- **Creative/Playful**: colorful, typography_showcase
+- **Educational**: typography_showcase, typography_styles
+- **Corporate**: minimal, elegant"""
+
+    return base_prompt + templates_section
