@@ -1,6 +1,9 @@
 """System prompt builder for Hermes carousel agent."""
 
-from .template_manager import CAROUSEL_TEMPLATES
+try:
+    from .template_manager import CAROUSEL_TEMPLATES
+except ImportError:
+    from template_manager import CAROUSEL_TEMPLATES
 
 
 def build_carousel_system_prompt(brand_config: dict, carousel: dict = None) -> str:

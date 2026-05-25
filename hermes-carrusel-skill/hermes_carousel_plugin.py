@@ -9,9 +9,21 @@ Native Hermes plugin that:
 
 from typing import Dict, List, Optional
 from datetime import datetime
-from .template_manager import get_template_manager, CAROUSEL_TEMPLATES
-from .system_prompt import build_carousel_system_prompt_with_templates
-from .renderers.playwright_renderer import render_slide_to_png_sync
+
+try:
+    from .template_manager import get_template_manager, CAROUSEL_TEMPLATES
+    from .system_prompt import build_carousel_system_prompt_with_templates
+    from .renderers.playwright_renderer import render_slide_to_png_sync
+except ImportError:
+    # Fallback for direct script execution
+    from template_manager import get_template_manager, CAROUSEL_TEMPLATES
+    from system_prompt import build_carousel_system_prompt_with_templates
+    try:
+        from renderers.playwright_renderer import render_slide_to_png_sync
+    except ImportError:
+        # Provide a no-op renderer if Playwright not available
+        def render_slide_to_png_sync(html, aspect_ratio='4:5'):
+            return b'<html>Rendering disabled</html>'
 
 
 class HermesCarouselPlugin:

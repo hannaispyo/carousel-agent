@@ -132,7 +132,7 @@ export class PaperclipCarouselPlugin {
     carouselId: string,
     slideId: string,
     input: CreateSlideInput
-  ): Promise<SlideWithImage> {
+  ): Promise<SlideWithImage | null> {
     const slides = this.slides.get(carouselId);
     if (!slides) {
       throw new Error(`Carousel ${carouselId} not found`);
@@ -140,7 +140,7 @@ export class PaperclipCarouselPlugin {
 
     const slideIndex = slides.findIndex(s => s.id === slideId);
     if (slideIndex === -1) {
-      throw new Error(`Slide ${slideId} not found`);
+      return null;
     }
 
     const slide = slides[slideIndex];
