@@ -24,7 +24,7 @@ interface CreateSlideInput {
   renderToPNG?: boolean; // If true, also generate PNG
 }
 
-interface SlideWithImage extends Slide {
+export interface SlideWithImage extends Slide {
   imageBuffer?: Buffer;
   imageDataUrl?: string;
 }
