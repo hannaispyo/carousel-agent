@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carousel - Editorial Artistic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=EB+Garamond:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            background: #faf8f3;
+            font-family: 'Inter', sans-serif;
+            color: #1a1a1a;
+            overflow: hidden;
+        }
+
+        .carousel-container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            padding: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            z-index: 10;
+        }
+
+        /* SLIDE 1: Asymmetric */
+        .slide-1 .slide-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            max-width: 1000px;
+        }
+
+        .slide-1 .left {
+            text-align: right;
+        }
+
+        .slide-1 .right {
+            text-align: left;
+        }
+
+        .s1-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(48px, 10vw, 84px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .s1-desc {
+            font-family: 'EB Garamond', serif;
+            font-size: clamp(14px, 2vw, 18px);
+            font-weight: 400;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        .s1-number {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(120px, 25vw, 280px);
+            font-weight: 900;
+            opacity: 0.08;
+            line-height: 0.8;
+        }
+
+        /* SLIDE 2: Vertical */
+        .slide-2 .slide-content {
+            max-width: 400px;
+            writing-mode: vertical-lr;
+            transform: rotate(180deg);
+            text-align: center;
+        }
+
+        .s2-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 10vw, 72px);
+            font-weight: 700;
+            margin-bottom: 40px;
+            letter-spacing: 4px;
+        }
+
+        .s2-desc {
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #999;
+        }
+
+        /* SLIDE 3: Centered Dramatic */
+        .slide-3 .slide-content {
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .s3-overline {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 40px;
+            display: block;
+        }
+
+        .s3-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(56px, 12vw, 96px);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 40px;
+        }
+
+        .s3-quote {
+            font-family: 'EB Garamond', serif;
+            font-size: clamp(16px, 2.5vw, 22px);
+            font-style: italic;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        .s3-dash {
+            width: 40px;
+            height: 1px;
+            background: #000;
+            margin: 0 auto 32px;
+        }
+
+        .s3-author {
+            font-size: 12px;
+            color: #999;
+            letter-spacing: 1px;
+        }
+
+        /* SLIDE 4: Offset Grid */
+        .slide-4 .slide-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 900px;
+            align-items: end;
+        }
+
+        .slide-4 .left {
+            margin-top: 100px;
+        }
+
+        .s4-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(44px, 9vw, 72px);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .s4-text {
+            font-family: 'EB Garamond', serif;
+            font-size: clamp(14px, 2vw, 17px);
+            line-height: 1.8;
+            color: #666;
+        }
+
+        .s4-number {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(100px, 20vw, 180px);
+            font-weight: 900;
+            opacity: 0.1;
+            line-height: 0.8;
+        }
+
+        /* SLIDE 5: Minimal Elegant */
+        .slide-5 .slide-content {
+            max-width: 600px;
+            text-align: left;
+        }
+
+        .s5-line {
+            width: 60px;
+            height: 2px;
+            background: #000;
+            margin-bottom: 40px;
+        }
+
+        .s5-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(52px, 11vw, 88px);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 40px;
+            letter-spacing: -1px;
+        }
+
+        .s5-desc {
+            font-family: 'EB Garamond', serif;
+            font-size: clamp(14px, 2vw, 18px);
+            line-height: 1.8;
+            color: #666;
+            max-width: 500px;
+        }
+
+        .carousel-controls {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            display: flex;
+            gap: 16px;
+            z-index: 20;
+        }
+
+        .carousel-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #000;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #000;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-btn:hover {
+            background: #000;
+            color: white;
+        }
+
+        .carousel-dots {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #000;
+            height: 20px;
+            border-radius: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .carousel-slide { padding: 60px 30px; }
+
+            .slide-1 .slide-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .slide-1 .left,
+            .slide-1 .right {
+                text-align: center;
+            }
+
+            .slide-4 .slide-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                align-items: start;
+            }
+
+            .slide-4 .left {
+                margin-top: 0;
+            }
+
+            .s1-number,
+            .s4-number {
+                font-size: 100px;
+            }
+
+            .carousel-controls {
+                flex-direction: row;
+                bottom: 30px;
+                right: 30px;
+            }
+
+            .carousel-dots {
+                flex-direction: row;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="carousel-container">
+        <div class="carousel-slide active">
+            <div class="slide-content">
+                <div class="left">
+                    <h1 class="s1-title">Editorial</h1>
+                    <p class="s1-desc">Layout asimétrico, tipografía dramática. Para contenido que requiere atención.</p>
+                </div>
+                <div class="right">
+                    <div class="s1-number">01</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <div class="slide-content">
+                <h1 class="s2-title">Vertical</h1>
+                <p class="s2-desc">Creatividad extrema</p>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <div class="slide-content">
+                <span class="s3-overline">Tipografía como Arte</span>
+                <h1 class="s3-title">The Beauty of<br>Typography</h1>
+                <p class="s3-quote">"Cada carácter es una decisión de diseño."</p>
+                <div class="s3-dash"></div>
+                <div class="s3-author">— Diseñador Editorial</div>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <div class="slide-content">
+                <div class="left">
+                    <h1 class="s4-title">Grid System</h1>
+                    <p class="s4-text">Tipografía orgánica dentro de sistemas rigurosos. Tensión creativa entre estructura y expresión.</p>
+                </div>
+                <div class="right">
+                    <div class="s4-number">42</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <div class="slide-content">
+                <div class="s5-line"></div>
+                <h1 class="s5-title">Minimal<br>Eloquence</h1>
+                <p class="s5-desc">Menos elementos, más significado. Cada línea cuenta una historia.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="carousel-controls">
+        <button class="carousel-btn" onclick="prevSlide()">↑</button>
+        <div class="carousel-dots" id="dotsContainer"></div>
+        <button class="carousel-btn" onclick="nextSlide()">↓</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const totalSlides = slides.length;
+        const dotsContainer = document.getElementById('dotsContainer');
+
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'dot' + (i === 0 ? ' active' : '');
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        }
+
+        function updateSlide() {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === currentSlide);
+            });
+            document.querySelectorAll('.dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlide();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlide();
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            updateSlide();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowUp' || e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+</html>

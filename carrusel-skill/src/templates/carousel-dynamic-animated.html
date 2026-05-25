@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carousel - Dynamic Animated</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            background: #fff;
+            font-family: 'Outfit', sans-serif;
+            color: #000;
+            overflow: hidden;
+        }
+
+        .carousel-container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            background: linear-gradient(135deg, #fff 0%, #f5f5f5 100%);
+        }
+
+        .carousel-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 40px;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            z-index: 10;
+        }
+
+        .slide-content {
+            width: 100%;
+            max-width: 900px;
+            text-align: center;
+        }
+
+        /* Slide 1: Growing Text */
+        .slide-1 .slide-content {
+            animation: slideInScale 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes slideInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .s1-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(56px, 14vw, 120px);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #000 0%, #666 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .s1-desc {
+            font-size: clamp(14px, 2.5vw, 18px);
+            color: #666;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.7;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Slide 2: Counter */
+        .slide-2 .slide-content {
+            animation: slideInScale 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .s2-counter {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(100px, 25vw, 280px);
+            font-weight: 700;
+            line-height: 0.9;
+            color: #000;
+            animation: countUp 2s ease-out;
+        }
+
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .s2-label {
+            font-size: 13px;
+            color: #999;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 20px;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        /* Slide 3: Staggered Words */
+        .slide-3 .slide-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .word {
+            font-size: clamp(32px, 8vw, 72px);
+            font-weight: 700;
+            opacity: 0;
+            animation: wordSlide 0.6s ease-out forwards;
+            font-family: 'Syne', sans-serif;
+        }
+
+        .word:nth-child(1) { animation-delay: 0s; }
+        .word:nth-child(2) { animation-delay: 0.15s; }
+        .word:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes wordSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Slide 4: Floating */
+        .slide-4 .slide-content {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .s4-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(52px, 12vw, 96px);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            color: #000;
+        }
+
+        .s4-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.7;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Slide 5: Rotating */
+        .slide-5 .slide-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .s5-rotating {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(64px, 15vw, 140px);
+            font-weight: 700;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg) scale(1);
+            }
+            50% {
+                transform: rotate(180deg) scale(1.05);
+            }
+            to {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        .s5-subtitle {
+            font-size: 13px;
+            color: #999;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* PROGRESS BAR */
+        .progress-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: #000;
+            width: 0%;
+            transition: width 0.6s ease;
+            z-index: 30;
+        }
+
+        .carousel-controls {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            z-index: 20;
+        }
+
+        .carousel-btn {
+            width: 44px;
+            height: 44px;
+            border: 2px solid #000;
+            background: white;
+            cursor: pointer;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #000;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-btn:hover {
+            background: #000;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #000;
+            transform: scale(1.3);
+        }
+
+        @media (max-width: 640px) {
+            .carousel-slide { padding: 80px 20px; }
+            .s1-title { font-size: 48px; }
+            .s2-counter { font-size: 120px; }
+            .s4-title { font-size: 56px; }
+            .s5-rotating { font-size: 80px; }
+            .carousel-controls { gap: 12px; }
+            .carousel-btn { width: 40px; height: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="carousel-container">
+        <div class="progress-bar" id="progressBar"></div>
+
+        <div class="carousel-slide active">
+            <div class="slide-content">
+                <h1 class="s1-title">Motion</h1>
+                <p class="s1-desc">Animaciones que comunican. Movimiento con propósito. Dinamismo contenido.</p>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <div class="slide-content">
+                <div class="s2-counter">99</div>
+                <div class="s2-label">Elementos Animados</div>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <div class="slide-content">
+                <div class="word">Tipografía</div>
+                <div class="word">Que</div>
+                <div class="word">Se Mueve</div>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <div class="slide-content">
+                <h1 class="s4-title">Floating</h1>
+                <p class="s4-desc">Animaciones sutiles crean vida. Sin distracción. Elegancia en movimiento.</p>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <div class="slide-content">
+                <div class="s5-rotating">∞</div>
+                <div class="s5-subtitle">Infinitas Posibilidades</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="carousel-controls">
+        <button class="carousel-btn" onclick="prevSlide()">←</button>
+        <div class="carousel-dots" id="dotsContainer"></div>
+        <button class="carousel-btn" onclick="nextSlide()">→</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const totalSlides = slides.length;
+        const dotsContainer = document.getElementById('dotsContainer');
+        const progressBar = document.getElementById('progressBar');
+
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'dot' + (i === 0 ? ' active' : '');
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        }
+
+        function updateSlide() {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === currentSlide);
+            });
+            document.querySelectorAll('.dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = progress + '%';
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlide();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlide();
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            updateSlide();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        updateSlide();
+    </script>
+</body>
+</html>

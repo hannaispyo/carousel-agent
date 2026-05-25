@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typography Carousel - Real Use Cases</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@400;500;600;700&family=Courier+Prime:wght@400;700&family=EB+Garamond:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fafafa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .carousel-container {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .carousel-wrapper {
+            position: relative;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            min-height: 700px;
+        }
+
+        .carousel-slide {
+            display: none;
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            padding: 80px;
+        }
+
+        .carousel-slide.active {
+            display: flex;
+            opacity: 1;
+            z-index: 10;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* SLIDE 1: STARTUP ANNOUNCEMENT */
+        .slide-1 {
+            flex-direction: column;
+            justify-content: center;
+            background: white;
+        }
+
+        .s1-context {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .s1-big {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            font-weight: 900;
+            color: #000;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .s1-small {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            color: #666;
+            line-height: 1.7;
+            max-width: 500px;
+            margin-bottom: 40px;
+        }
+
+        .s1-meta {
+            font-family: 'Courier Prime', monospace;
+            font-size: 12px;
+            color: #999;
+            letter-spacing: 1px;
+        }
+
+        /* SLIDE 2: POETRY/EDITORIAL */
+        .slide-2 {
+            flex-direction: column;
+            justify-content: center;
+            background: #f5f1e8;
+            padding: 80px 100px;
+            text-align: center;
+        }
+
+        .s2-quote {
+            font-family: 'EB Garamond', serif;
+            font-size: 48px;
+            font-weight: 400;
+            color: #2c2c2c;
+            line-height: 1.6;
+            margin-bottom: 32px;
+            font-style: italic;
+        }
+
+        .s2-author {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            color: #999;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* SLIDE 3: TECHNICAL DOCS */
+        .slide-3 {
+            flex-direction: column;
+            justify-content: center;
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .s3-method {
+            font-family: 'Courier Prime', monospace;
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .s3-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .s3-description {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+            max-width: 500px;
+            margin-bottom: 32px;
+        }
+
+        .s3-params {
+            font-family: 'Courier Prime', monospace;
+            font-size: 12px;
+            color: #0f0;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px 16px;
+            border-radius: 4px;
+            border-left: 2px solid #0f0;
+        }
+
+        /* SLIDE 4: BRAND/LUXURY */
+        .slide-4 {
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 60px;
+        }
+
+        .s4-small {
+            font-family: 'Inter', sans-serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 40px;
+        }
+
+        .s4-big {
+            font-family: 'Playfair Display', serif;
+            font-size: 80px;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 40px;
+            letter-spacing: -2px;
+        }
+
+        .s4-descriptor {
+            font-family: 'EB Garamond', serif;
+            font-size: 20px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+        }
+
+        /* SLIDE 5: NEWS ARTICLE */
+        .slide-5 {
+            flex-direction: column;
+            justify-content: center;
+            background: white;
+        }
+
+        .s5-date {
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .s5-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            font-weight: 700;
+            color: #000;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .s5-lede {
+            font-family: 'Inter', sans-serif;
+            font-size: 20px;
+            font-weight: 400;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            max-width: 600px;
+        }
+
+        .s5-author {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* CONTROLS */
+        .carousel-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: #f8f8f8;
+            border-top: 1px solid #eee;
+        }
+
+        .carousel-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-btn:hover {
+            border-color: #000;
+            background: #f0f0f0;
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #000;
+            width: 20px;
+            border-radius: 4px;
+        }
+
+        .pagination {
+            color: #999;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .carousel-wrapper {
+                min-height: 600px;
+                padding: 50px 40px;
+            }
+
+            .s1-big {
+                font-size: 48px;
+            }
+
+            .s2-quote {
+                font-size: 32px;
+            }
+
+            .s3-title {
+                font-size: 28px;
+            }
+
+            .s4-big {
+                font-size: 52px;
+            }
+
+            .s5-headline {
+                font-size: 36px;
+            }
+
+            .carousel-controls {
+                flex-wrap: wrap;
+                gap: 12px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="carousel-container">
+        <div class="carousel-wrapper">
+            <!-- SLIDE 1: STARTUP ANNOUNCEMENT -->
+            <div class="carousel-slide active slide-1">
+                <div class="s1-context">Anuncio: Seed Funding</div>
+                <h1 class="s1-big">Levantamos $2.4M</h1>
+                <p class="s1-small">
+                    Ronda liderada por Sequoia. Usaremos el capital para expandir nuestro equipo en Europe y Asia, duplicar nuestra R&D, y lanzar nuestro producto al mercado en Q3 2026.
+                </p>
+                <div class="s1-meta">/ startupname.com • May 23, 2026</div>
+            </div>
+
+            <!-- SLIDE 2: EDITORIAL/QUOTE -->
+            <div class="carousel-slide slide-2">
+                <p class="s2-quote">
+                    "La tipografía no es cómo se ve algo, sino cómo se lee. Y cómo se siente leer."
+                </p>
+                <div class="s2-author">— Tom Killion, Tipógrafo</div>
+            </div>
+
+            <!-- SLIDE 3: TECHNICAL DOCUMENTATION -->
+            <div class="carousel-slide slide-3">
+                <div class="s3-method">POST /api/v1/documents</div>
+                <h2 class="s3-title">Create Document</h2>
+                <p class="s3-description">
+                    Creates a new document in your workspace. The document will be created with the provided title and content, and will be accessible to all team members with appropriate permissions.
+                </p>
+                <div class="s3-params">
+                    Required: title (string), content (string)<br>
+                    Optional: tags (array), template (string)
+                </div>
+            </div>
+
+            <!-- SLIDE 4: LUXURY BRAND -->
+            <div class="carousel-slide slide-4">
+                <div class="s4-small">Colección Limitada</div>
+                <h1 class="s4-big">Seda &<br>Oro</h1>
+                <p class="s4-descriptor">Edición de 50 piezas • Entrega en Octubre</p>
+            </div>
+
+            <!-- SLIDE 5: NEWS ARTICLE -->
+            <div class="carousel-slide slide-5">
+                <div class="s5-date">23 de Mayo de 2026</div>
+                <h1 class="s5-headline">El Futuro de la IA en Diseño</h1>
+                <p class="s5-lede">
+                    Los diseñadores ya no crean desde cero. Herramientas de IA generativa transforman el workflow creativo, permitiendo iteraciones más rápidas y exploraciones más audaces.
+                </p>
+                <div class="s5-author">Por Sarah Chen • 8 min de lectura</div>
+            </div>
+        </div>
+
+        <div class="carousel-controls">
+            <button class="carousel-btn" onclick="prevSlide()">←</button>
+            <div class="carousel-dots" id="dotsContainer"></div>
+            <div class="pagination"><span id="current">1</span>/<span id="total">5</span></div>
+            <button class="carousel-btn" onclick="nextSlide()">→</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const totalSlides = slides.length;
+        const dotsContainer = document.getElementById('dotsContainer');
+
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'dot' + (i === 0 ? ' active' : '');
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        }
+
+        function updateSlide() {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === currentSlide);
+            });
+            document.querySelectorAll('.dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+            document.getElementById('current').textContent = currentSlide + 1;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlide();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlide();
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            updateSlide();
+        }
+
+        document.getElementById('total').textContent = totalSlides;
+    </script>
+</body>
+</html>

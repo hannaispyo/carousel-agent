@@ -1,4 +1,5 @@
 import { Carousel, BrandConfig } from './types';
+import { templateManager, CAROUSEL_TEMPLATES } from './template-manager';
 
 const DIMENSIONS = {
   '1:1': { width: 1080, height: 1080 },
@@ -97,4 +98,62 @@ export function buildHermesModeSystemPrompt(brand: BrandConfig, carousel?: Carou
 - \`update_caption\` — Save caption + hashtags
 
 Always use these tools instead of curl.`;
+}
+
+/**
+ * Enhanced system prompt with available templates
+ * Allows AI to choose from pre-designed templates
+ */
+export function buildCarouselSystemPromptWithTemplates(
+  brand: BrandConfig,
+  carousel?: Carousel
+): string {
+  const basePrompt = buildCarouselSystemPrompt(brand, carousel);
+
+  const templates = Object.entries(CAROUSEL_TEMPLATES)
+    .map(
+      ([id, template]) =>
+        `- **${template.name}** (\`${id}\`): ${template.description}\n  Best for: ${template.bestFor.join(', ')}`
+    )
+    .join('\n');
+
+  return `${basePrompt}
+
+## Available Design Templates
+
+Instead of creating HTML from scratch, you can use pre-designed templates as your base:
+
+${templates}
+
+## How to Use Templates
+
+1. When user requests a carousel, choose the most appropriate template
+2. Tell the user which template you're using
+3. Request the template content using the template ID
+4. Modify template content for the specific topic/brand
+5. Use create_carousel_slide tool to add each slide
+
+Example: "I'll use the 'Dark Neon' template for this tech startup carousel..."
+
+## Template Selection Guide
+
+- **Professional/Editorial**: elegant, editorial, typography_real
+- **Modern/Startup**: dark, dynamic, minimal
+- **Creative/Playful**: colorful, typography_showcase
+- **Educational**: typography_showcase, typography_styles
+- **Corporate**: minimal, elegant`;
+}
+
+/**
+ * Get template content as part of system context
+ */
+export function getTemplateForCarousel(templateId: string): string | null {
+  return templateManager.getTemplateContent(templateId);
+}
+
+/**
+ * List all available templates
+ */
+export function listAvailableTemplates(): typeof CAROUSEL_TEMPLATES {
+  return CAROUSEL_TEMPLATES;
 }

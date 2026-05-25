@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carousel - Colorful Playful</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Syne:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            font-family: 'Fredoka', sans-serif;
+            overflow: hidden;
+        }
+
+        .carousel-container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            z-index: 10;
+        }
+
+        .slide-content {
+            max-width: 850px;
+            text-align: center;
+        }
+
+        /* Slide 1: Orange */
+        .slide-1 {
+            background: linear-gradient(135deg, #FFB84D 0%, #FF8C42 100%);
+        }
+
+        .slide-1 .s-title {
+            color: #fff;
+            text-shadow: 2px 2px 0px rgba(255, 100, 50, 0.3);
+        }
+
+        /* Slide 2: Purple */
+        .slide-2 {
+            background: linear-gradient(135deg, #C084FC 0%, #9D4EDD 100%);
+        }
+
+        .slide-2 .s-title {
+            color: #fff;
+            text-shadow: 2px 2px 0px rgba(150, 70, 200, 0.3);
+        }
+
+        /* Slide 3: Pink */
+        .slide-3 {
+            background: linear-gradient(135deg, #FF6B9D 0%, #FF006E 100%);
+        }
+
+        .slide-3 .s-title {
+            color: #fff;
+            text-shadow: 2px 2px 0px rgba(255, 0, 100, 0.3);
+        }
+
+        /* Slide 4: Teal */
+        .slide-4 {
+            background: linear-gradient(135deg, #06FFA5 0%, #00D9FF 100%);
+        }
+
+        .slide-4 .s-title {
+            color: #000;
+            text-shadow: none;
+        }
+
+        .slide-4 .s-desc {
+            color: rgba(0, 0, 0, 0.7);
+        }
+
+        /* Slide 5: Yellow */
+        .slide-5 {
+            background: linear-gradient(135deg, #FFD60A 0%, #FFC300 100%);
+        }
+
+        .slide-5 .s-title {
+            color: #000;
+        }
+
+        .slide-5 .s-desc {
+            color: rgba(0, 0, 0, 0.7);
+        }
+
+        .s-emoji {
+            font-size: clamp(60px, 15vw, 120px);
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .s-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(48px, 12vw, 96px);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .s-desc {
+            font-size: clamp(14px, 2.5vw, 18px);
+            line-height: 1.7;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        .s-tag {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            font-weight: 700;
+            opacity: 0.8;
+        }
+
+        .carousel-controls {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            z-index: 20;
+        }
+
+        .carousel-btn {
+            width: 44px;
+            height: 44px;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .carousel-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .dot.active {
+            background: rgba(255, 255, 255, 0.95);
+            transform: scale(1.2);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+        }
+
+        @media (max-width: 640px) {
+            .carousel-slide { padding: 80px 20px; }
+            .s-emoji { font-size: 80px; }
+            .s-title { font-size: 48px; }
+            .carousel-controls { gap: 12px; }
+            .carousel-btn { width: 40px; height: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="carousel-container">
+        <div class="carousel-slide active slide-1">
+            <div class="slide-content">
+                <div class="s-emoji">🎨</div>
+                <div class="s-tag">Energía</div>
+                <h1 class="s-title">Colorful</h1>
+                <p class="s-desc">Gradientes vibrantes, tipografía playful. Comunica diversión, energía, creatividad.</p>
+            </div>
+        </div>
+
+        <div class="carousel-slide slide-2">
+            <div class="slide-content">
+                <div class="s-emoji">✨</div>
+                <div class="s-tag">Magia</div>
+                <h1 class="s-title">Magical</h1>
+                <p class="s-desc">Violetas y púrpuras crean misterio. Perfecta para contenido aspiracional.</p>
+            </div>
+        </div>
+
+        <div class="carousel-slide slide-3">
+            <div class="slide-content">
+                <div class="s-emoji">💫</div>
+                <div class="s-tag">Vibrante</div>
+                <h1 class="s-title">Bold</h1>
+                <p class="s-desc">Pinks fuertes. Para cuando necesitas que se noten. Sin disculpas.</p>
+            </div>
+        </div>
+
+        <div class="carousel-slide slide-4">
+            <div class="slide-content">
+                <div class="s-emoji">🌊</div>
+                <div class="s-tag">Fresco</div>
+                <h1 class="s-title">Fresh</h1>
+                <p class="s-desc">Teals y aquas. Modernos, accesibles, optimistas. Perfecto para apps y SaaS.</p>
+            </div>
+        </div>
+
+        <div class="carousel-slide slide-5">
+            <div class="slide-content">
+                <div class="s-emoji">☀️</div>
+                <div class="s-tag">Calidez</div>
+                <h1 class="s-title">Sunny</h1>
+                <p class="s-desc">Amarillos que transmiten positividad. Tipografía que sonríe.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="carousel-controls">
+        <button class="carousel-btn" onclick="prevSlide()">←</button>
+        <div class="carousel-dots" id="dotsContainer"></div>
+        <button class="carousel-btn" onclick="nextSlide()">→</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const totalSlides = slides.length;
+        const dotsContainer = document.getElementById('dotsContainer');
+
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'dot' + (i === 0 ? ' active' : '');
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        }
+
+        function updateSlide() {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === currentSlide);
+            });
+            document.querySelectorAll('.dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlide();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlide();
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            updateSlide();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+</html>

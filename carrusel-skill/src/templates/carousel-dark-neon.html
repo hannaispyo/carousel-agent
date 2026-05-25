@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carousel - Dark Neon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            background: #0a0e27;
+            font-family: 'Space Grotesk', sans-serif;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .carousel-container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 100%);
+        }
+
+        .carousel-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px 40px;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            z-index: 10;
+        }
+
+        .slide-content {
+            max-width: 900px;
+        }
+
+        .s-tag {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #00ff99;
+            margin-bottom: 40px;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(0, 255, 153, 0.5);
+        }
+
+        .s-title {
+            font-size: clamp(48px, 12vw, 96px);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 0, 127, 0.3);
+        }
+
+        .s-desc {
+            font-size: clamp(14px, 2.5vw, 18px);
+            line-height: 1.7;
+            color: #b0b0ff;
+            max-width: 600px;
+            margin-bottom: 32px;
+        }
+
+        .s-code {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: #00ff99;
+            background: rgba(0, 255, 153, 0.05);
+            padding: 16px;
+            border-left: 3px solid #00ff99;
+            border-radius: 4px;
+            overflow-x: auto;
+            max-width: 500px;
+            text-shadow: 0 0 5px rgba(0, 255, 153, 0.3);
+        }
+
+        .accent-neon-pink {
+            color: #ff007f;
+            text-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
+        }
+
+        .accent-neon-cyan {
+            color: #00d9ff;
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+        }
+
+        .carousel-controls {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            z-index: 20;
+        }
+
+        .carousel-btn {
+            width: 44px;
+            height: 44px;
+            border: 2px solid #00ff99;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #00ff99;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px rgba(0, 255, 153, 0.3);
+        }
+
+        .carousel-btn:hover {
+            background: rgba(0, 255, 153, 0.1);
+            box-shadow: 0 0 15px rgba(0, 255, 153, 0.4);
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #666;
+        }
+
+        .dot.active {
+            background: #00ff99;
+            box-shadow: 0 0 10px rgba(0, 255, 153, 0.6);
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 640px) {
+            .carousel-slide { padding: 80px 24px; }
+            .s-title { font-size: 48px; }
+            .carousel-controls { gap: 12px; }
+            .carousel-btn { width: 40px; height: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="carousel-container">
+        <div class="carousel-slide active">
+            <div class="slide-content">
+                <div class="s-tag">● Cyberpunk</div>
+                <h1 class="s-title">Dark <span class="accent-neon-pink">Neon</span></h1>
+                <p class="s-desc">Tipografía futurista en ambiente oscuro. Colores neón crean energía. Perfecto para tech, gaming, startups.</p>
+                <div class="s-code">> npx create-future --style neon</div>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <div class="slide-content">
+                <div class="s-tag">● Performance</div>
+                <h1 class="s-title"><span class="accent-neon-cyan">Speed</span> First</h1>
+                <p class="s-desc">Tipografía geométrica, bold y directa. Sin distracciones. Comunica rapidez y eficiencia.</p>
+                <div class="s-code">render_time: 12ms | size: 24kb | performance: ⚡</div>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <div class="slide-content">
+                <div class="s-tag">● Innovation</div>
+                <h1 class="s-title">Code <span class="accent-neon-pink">Meets</span> <span class="accent-neon-cyan">Design</span></h1>
+                <p class="s-desc">El espacio entre la idea y la ejecución. Donde la tipografía comunica arquitectura.</p>
+                <div class="s-code">const elegance = typography + whitespace + purpose;</div>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <div class="slide-content">
+                <div class="s-tag">● Aesthetic</div>
+                <h1 class="s-title"><span class="accent-neon-cyan">Minimal</span></h1>
+                <p class="s-desc">Menos elementos. Más significado. Tipografía como arquitectura. Oscuridad como lienzo.</p>
+                <div class="s-code">background: #0a0e27; luminosity: maximum;</div>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <div class="slide-content">
+                <div class="s-tag">● Vision</div>
+                <h1 class="s-title">The <span class="accent-neon-pink">Future</span> is Now</h1>
+                <p class="s-desc">Tipografía que brilla en la oscuridad. Colores que energizan. Espaciado que respira.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="carousel-controls">
+        <button class="carousel-btn" onclick="prevSlide()">←</button>
+        <div class="carousel-dots" id="dotsContainer"></div>
+        <button class="carousel-btn" onclick="nextSlide()">→</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const totalSlides = slides.length;
+        const dotsContainer = document.getElementById('dotsContainer');
+
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'dot' + (i === 0 ? ' active' : '');
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        }
+
+        function updateSlide() {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === currentSlide);
+            });
+            document.querySelectorAll('.dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlide();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlide();
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            updateSlide();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+</html>

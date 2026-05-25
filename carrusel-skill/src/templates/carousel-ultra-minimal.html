@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carousel - Ultra Minimal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            background: #fff;
+            font-family: 'Inter', -apple-system, sans-serif;
+            color: #000;
+            overflow: hidden;
+        }
+
+        .carousel-container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #f0f0f0;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 40px;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            z-index: 10;
+        }
+
+        .slide-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        /* Slide 1 */
+        .s1-word {
+            font-size: clamp(64px, 20vw, 200px);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -3px;
+        }
+
+        .s1-desc {
+            font-size: 14px;
+            font-weight: 400;
+            color: #666;
+            max-width: 400px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        /* Slide 2 */
+        .s2-number {
+            font-size: clamp(120px, 25vw, 320px);
+            font-weight: 300;
+            line-height: 0.8;
+            letter-spacing: -2px;
+        }
+
+        .s2-meaning {
+            font-size: 13px;
+            color: #999;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Slide 3 */
+        .s3-question {
+            font-size: clamp(36px, 10vw, 80px);
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.3;
+            max-width: 700px;
+        }
+
+        .s3-space {
+            height: 60px;
+        }
+
+        .s3-answer {
+            font-size: 14px;
+            color: #999;
+            font-weight: 300;
+            max-width: 500px;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        /* Slide 4 */
+        .s4-title {
+            font-size: clamp(48px, 12vw, 120px);
+            font-weight: 400;
+            letter-spacing: -2px;
+        }
+
+        .s4-line {
+            width: 80px;
+            height: 1px;
+            background: #000;
+        }
+
+        .s4-desc {
+            font-size: 13px;
+            color: #666;
+            text-align: center;
+            max-width: 450px;
+            line-height: 1.7;
+        }
+
+        /* Slide 5 */
+        .s5-words {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .s5-word {
+            font-size: clamp(40px, 8vw, 72px);
+            font-weight: 600;
+            letter-spacing: -1px;
+        }
+
+        .s5-word:nth-child(1) {
+            font-weight: 300;
+            color: #999;
+        }
+
+        .s5-word:nth-child(3) {
+            font-weight: 300;
+            color: #999;
+        }
+
+        .s5-word:nth-child(2) {
+            font-weight: 700;
+        }
+
+        /* CONTROLS */
+        .carousel-controls {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            z-index: 20;
+        }
+
+        .carousel-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #000;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #000;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-btn:hover {
+            background: #000;
+            color: white;
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0.2;
+        }
+
+        .dot.active {
+            opacity: 1;
+            width: 18px;
+            border-radius: 3px;
+        }
+
+        .slide-counter {
+            font-size: 11px;
+            color: #999;
+            letter-spacing: 1px;
+            margin-left: 8px;
+        }
+
+        @media (max-width: 640px) {
+            .carousel-slide { padding: 80px 20px; }
+            .s1-word { font-size: 56px; }
+            .s2-number { font-size: 140px; }
+            .s3-question { font-size: 36px; }
+            .s4-title { font-size: 60px; }
+            .carousel-controls { gap: 10px; }
+            .carousel-btn { width: 32px; height: 32px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="carousel-container">
+        <div class="carousel-slide active">
+            <div class="slide-content">
+                <h1 class="s1-word">Pure</h1>
+                <p class="s1-desc">Sin color. Sin ornamento. Solo tipografía y espacio. El máximo control.</p>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <div class="slide-content">
+                <div class="s2-number">1</div>
+                <div class="s2-meaning">Solo una cosa por slide</div>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <div class="slide-content">
+                <h2 class="s3-question">¿Cuál es el propósito?</h2>
+                <div class="s3-space"></div>
+                <p class="s3-answer">Cada elemento debe justificar su existencia. Nada por defecto. Nada por inercia.</p>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <div class="slide-content">
+                <h1 class="s4-title">Esencial</h1>
+                <div class="s4-line"></div>
+                <p class="s4-desc">Tipografía, espaciado y jerarquía. Los tres pilares del diseño minimalista.</p>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <div class="slide-content">
+                <div class="s5-words">
+                    <div class="s5-word">Less</div>
+                    <div class="s5-word">IS</div>
+                    <div class="s5-word">More</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="carousel-controls">
+        <button class="carousel-btn" onclick="prevSlide()">−</button>
+        <div class="carousel-dots" id="dotsContainer"></div>
+        <button class="carousel-btn" onclick="nextSlide()">+</button>
+        <div class="slide-counter"><span id="current">1</span>/<span id="total">5</span></div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const totalSlides = slides.length;
+        const dotsContainer = document.getElementById('dotsContainer');
+
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'dot' + (i === 0 ? ' active' : '');
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        }
+
+        function updateSlide() {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === currentSlide);
+            });
+            document.querySelectorAll('.dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+            document.getElementById('current').textContent = currentSlide + 1;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlide();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlide();
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            updateSlide();
+        }
+
+        document.getElementById('total').textContent = totalSlides;
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+</html>
