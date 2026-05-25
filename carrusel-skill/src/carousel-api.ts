@@ -73,8 +73,9 @@ export class CarouselAPI {
   }
 
   // Caption & hashtags
-  async updateCaption(carouselId: string, caption: string, hashtags: string[]): Promise<void> {
-    await this.client.put(`/api/carousels/${carouselId}/caption`, { caption, hashtags });
+  async updateCaption(carouselId: string, caption: string, hashtags: string[]): Promise<Carousel> {
+    const res = await this.client.put(`/api/carousels/${carouselId}/caption`, { caption, hashtags });
+    return res.data;
   }
 }
 
